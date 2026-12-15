@@ -1,7 +1,0 @@
-program Anjay
-dictionary
-    a, b, c : integer
-algorithm
-    input(a,b,c)
-    output(a+b,b+c,c+a)
-endprogram
