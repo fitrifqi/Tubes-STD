@@ -2,23 +2,22 @@
 
 void tampilkanMenu() {
     cout << "\n============================================================\n";
-    cout << "        APLIKASI REGISTRASI MATA KULIAH UNIVERSITAS         \n";
-    cout << "    (Gunakan huruf kecil & underscore '_' tanpa spasi)      \n";
+    cout << "        UNIVERSITY COURSE REGISTRATION APPLICATION         \n";
     cout << "============================================================\n";
-    cout << "1. Register Pengguna Baru\n";
-    cout << "2. Menambahkan Mata Kuliah Baru\n";
-    cout << "3. Update Nama Pengguna\n";
-    cout << "4. Update Nama Mata Kuliah\n";
-    cout << "5. Menghapus Pengguna\n";
-    cout << "6. Menghapus Mata Kuliah Pengguna\n";
-    cout << "7. Menampilkan Indeks Prestasi dari Mata Kuliah yang Telah Lulus\n";
-    cout << "8. Mencari Mata Kuliah Berdasarkan Kode ataupun Nama\n";
-    cout << "9. Mencari Pengguna Berdasarkan NIM ataupun Nama\n";
-    cout << "10. Tampilkan Semua Data Mahasiswa & Mata Kuliah\n";
-    cout << "11. Tampilkan Peringkat IP Mahasiswa (Terbesar ke Terkecil)\n";
-    cout << "0. Keluar\n";
+    cout << "1. Register a New Student\n";
+    cout << "2. Add New Course\n";
+    cout << "3. Update Student Name\n";
+    cout << "4. Update Course Name\n";
+    cout << "5. Delete Student\n";
+    cout << "6. Delete Student's Course\n";
+    cout << "7. Show GPA from Passed Courses\n";
+    cout << "8. Search Course by Code/Name\n";
+    cout << "9. Search Student by NIM/Name\n";
+    cout << "10. Show All Data of Students & Their Respective Courses\n";
+    cout << "11. Show GPA Ranking (Largest to Smallest)\n";
+    cout << "0. Exit\n";
     cout << "============================================================\n";
-    cout << "Pilih menu (0-11): ";
+    cout << "Choose menu (0-11): ";
 }
 
 int main() {
@@ -32,26 +31,26 @@ int main() {
 
         if (pilihan == 1) {
             string nama, nim, semester;
-            cout << "\n--- Register Pengguna Baru ---\n";
-            cout << "Masukkan NIM            : ";
+            cout << "\n--- Register a New Student ---\n";
+            cout << "Input NIM            : ";
             cin >> nim;
 
             if (searchMahasiswa(L, nim) != nullptr) {
-                cout << "Gagal: Mahasiswa dengan NIM " << nim << " sudah terdaftar!\n";
+                cout << "Failed: Student with NIM " << nim << " already exists!\n";
             }else{
-                cout << "Masukkan Nama Lengkap   : ";
+                cout << "Input Full Name       : ";
                 cin >> nama;
-                cout << "Masukkan Semester Aktif : ";
+                cout << "Input Active Semester : ";
                 cin >> semester;
 
                 AdrMHS p = alokasiMHS(nama, nim, semester);
                 tambahMahasiswa(L, p);
-                cout << "Berhasil mendaftarkan mahasiswa " << nama << " (" << nim << ").\n";
+                cout << "Successfully registered a new student under the name " << nama << " (" << nim << ").\n";
             }
         } else if (pilihan == 2) {
             string nim;
-            cout << "\n--- Menambahkan Mata Kuliah Baru ---\n";
-            cout << "Masukkan NIM Mahasiswa  : ";
+            cout << "\n--- Add New Course ---\n";
+            cout << "Input Student's NIM  : ";
             cin >> nim;
 
             AdrMHS p = searchMahasiswa(L, nim);
@@ -71,32 +70,32 @@ int main() {
                 string kodeMK, namaMK;
                 int sks, nilai;
 
-                cout << "Masukkan Kode MK        : ";
+                cout << "Input Course Code        : ";
                 cin >> kodeMK;
 
                 if (searchMK(p, kodeMK) != nullptr) {
-                    cout << "Gagal: Mata kuliah dengan kode " << kodeMK << " sudah diambil mahasiswa ini.\n";
+                    cout << "Failed: course with code " << kodeMK << " is already taken by this student.\n";
 
                 }else{
-                    cout << "Masukkan Nama MK        : ";
+                    cout << "Input Course Name        : ";
                     cin >> namaMK;
-                    cout << "Masukkan Jumlah SKS     : ";
+                    cout << "Input SKS                : ";
                     cin >> sks;
-                    cout << "Masukkan Nilai (0-100)  : ";
+                    cout << "Input Score (0-100)      : ";
                     cin >> nilai;
 
                     AdrMATKUL q = alokasiMATKUL(kodeMK, namaMK);
                     setDetailMatkul(q, sks, nilai);
                     tambahMataKuliah(p, q);
                     updateIPMahasiswa(p);
-                    cout << "Berhasil menambahkan mata kuliah " << namaMK << " untuk " << p->info.nama << ".\n";
+                    cout << "Successfully added course " << namaMK << " for " << p->info.nama << ".\n";
                 }
             }
 
         } else if (pilihan == 3) {
             string nim, namaBaru;
-            cout << "\n--- Update Nama Pengguna ---\n";
-            cout << "Masukkan NIM Mahasiswa  : ";
+            cout << "\n--- Update Student Name ---\n";
+            cout << "Input Student NIM  : ";
             cin >> nim;
 
             // if (p == nullptr) {
@@ -117,16 +116,16 @@ int main() {
                 if(ngitung >= 5){
                     cout << "FINALLY bruh!\n";
                 }
-                cout << "Nama saat ini           : " << p->info.nama << "\n";
-                cout << "Masukkan Nama Baru      : ";
+                cout << "Current Name           : " << p->info.nama << "\n";
+                cout << "Input New Name         : ";
                 cin >> namaBaru;
                 updateNamaMahasiswa(p, namaBaru);
-                cout << "Nama pengguna berhasil diperbarui menjadi " << p->info.nama << ".\n";
+                cout << "Student's name updated to " << p->info.nama << ".\n";
             }
         } else if (pilihan == 4) {
             string nim, kodeMK, NewName;
-            cout << "\n--- Update Nama Mata Kuliah ---\n";
-            cout << "Masukkan NIM Mahasiswa  : ";
+            cout << "\n--- Update Course Name ---\n";
+            cout << "Input Student NIM  : ";
             cin >> nim;
 
             AdrMHS p = searchMahasiswa(L, nim);
@@ -149,7 +148,7 @@ int main() {
                 ngitung = 0;
                 while (q == nullptr) {
                     cout << "lah gak ketemu jir! coba input lagi\n";
-                    cout << "Masukkan Kode MK        : ";
+                    cout << "Input Course Code        : ";
                     cin >> kodeMK;
                     ngitung++;
                     q = searchMK(p, kodeMK);
@@ -158,30 +157,30 @@ int main() {
                     cout << "Finally bruh!\n";
                 }
 
-                cout << "Nama MK saat ini        : " << q->info.namaMK << "\n";
-                cout << "Masukkan Nama MK Baru   : ";
+                cout << "Current Course Name        : " << q->info.namaMK << "\n";
+                cout << "Input New Course Name      : ";
                 cin >> NewName;
                 updateNamaMatkul(q, NewName);
-                cout << "Nama mata kuliah berhasil diperbarui menjadi " << q->info.namaMK << ".\n";
+                cout << "Course name updated to " << q->info.namaMK << ".\n";
             }
         } else if (pilihan == 5) {
             string nim;
-            cout << "\n--- Menghapus Pengguna ---\n";
-            cout << "Masukkan NIM Mahasiswa yang akan dihapus: ";
+            cout << "\n--- Delete Student ---\n";
+            cout << "Input the NIM of the student that wants to be deleted: ";
             cin >> nim;
 
             bool berhasil = false;
             deleteMahasiswa(L, nim, berhasil);
             if (berhasil) {
-                cout << "Pengguna dengan NIM " << nim << " beserta seluruh mata kuliahnya berhasil dihapus.\n";
+                cout << "Student with the NIM " << nim << " with all of their course has been deleted.\n";
             } else {
-                cout << "Mahasiswa dengan NIM " << nim << " tidak ditemukan.\n";
+                cout << "Student with the NIM " << nim << " has not been found.\n";
             }
 
         } else if (pilihan == 6) {
             string nim, kodeMK;
-            cout << "\n--- Menghapus Mata Kuliah Pengguna ---\n";
-            cout << "Masukkan NIM Mahasiswa  : ";
+            cout << "\n--- Delete Student's Course ---\n";
+            cout << "Input Student NIM  : ";
             cin >> nim;
 
             AdrMHS p = searchMahasiswa(L, nim);
@@ -200,21 +199,21 @@ int main() {
                     cout << "Finally bruh!\n";
                 }
 
-                cout << "Masukkan Kode MK yang akan dihapus: ";
+                cout << "Input Course Code that wants to be deleted: ";
                 cin >> kodeMK;
 
                 bool berhasil = false;
                 deleteMataKuliah(p, kodeMK, berhasil);
                 if (berhasil) {
-                    cout << "Mata kuliah " << kodeMK << " berhasil dihapus dari " << p->info.nama << ".\n";
+                    cout << "Course " << kodeMK << " has successfully been deleted from " << p->info.nama << ".\n";
                 } else {
-                    cout << "Mata kuliah " << kodeMK << " tidak ditemukan pada mahasiswa ini.\n";
+                    cout << "Course " << kodeMK << " has not been found in this student.\n";
                 }
             }
         } else if (pilihan == 7) {
             string nim;
-            cout << "\n--- Indeks Prestasi (Mata Kuliah Lulus) ---\n";
-            cout << "Masukkan NIM Mahasiswa  : ";
+            cout << "\n--- Show GPA from Passed Courses ---\n";
+            cout << "Input Student NIM  : ";
             cin >> nim;
 
             AdrMHS p = searchMahasiswa(L, nim);
@@ -237,26 +236,26 @@ int main() {
         } else if (pilihan == 8) {
             int mode;
             string keyword;
-            cout << "\n--- Cari Mata Kuliah ---\n";
-            cout << "1. Berdasarkan Kode MK\n";
-            cout << "2. Berdasarkan Nama MK\n";
-            cout << "Pilih metode pencarian (1/2): ";
+            cout << "\n--- Search Course by Code/Name ---\n";
+            cout << "1. By Code\n";
+            cout << "2. By Code\n";
+            cout << "Choose Search Method (1/2): ";
             cin >> mode;
 
-            cout << "Masukkan kata kunci pencarian: ";
+            cout << "Input Keyword Search: ";
             cin >> keyword;
             cariMatkulByKodeAtauNama(L, mode, keyword);
 
         } else if (pilihan == 9) {
             int mode;
             string keyword;
-            cout << "\n--- Cari Pengguna ---\n";
-            cout << "1. Berdasarkan NIM\n";
-            cout << "2. Berdasarkan Nama\n";
-            cout << "Pilih metode pencarian (1/2): ";
+            cout << "\n--- Search Student by NIM/Name ---\n";
+            cout << "1. By NIM\n";
+            cout << "2. By Name\n";
+            cout << "Choose Search Method (1/2): ";
             cin >> mode;
 
-            cout << "Masukkan kata kunci pencarian: ";
+            cout << "Input Keyword Search: ";
             cin >> keyword;
             cariMahasiswaByNimAtauNama(L, mode, keyword);
 
@@ -266,7 +265,7 @@ int main() {
         } else if (pilihan == 11){
             ShowMHSScoreInOrder(L);
         } else if (pilihan == 0) {
-            cout << "Keluar dari aplikasi. Terima kasih!\n";
+            cout << "Exit from Application. THANK YOUUUUUU!!!!!!\n";
         }
         if(pilihan != 0){
             cout << "\nType 0 to go back to menu : ";

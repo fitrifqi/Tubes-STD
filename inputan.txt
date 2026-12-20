@@ -68,6 +68,12 @@ Pancasila
 86
 0
 
+1
+21120125130095
+Jembut
+3
+0
+
 Show matkul based on student
 Show student based on matkul
 tombol back

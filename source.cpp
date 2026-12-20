@@ -226,9 +226,9 @@ double konversiNilaiKeBobot(int nilai) {
 void hitungDanTampilkanIP(AdrMHS p) {
     if (p == nullptr) return;
 
-    cout << "\n=== DAFTAR MATA KULIAH LULUS (" << p->info.nama << " - " << p->info.nim << ") ===\n";
+    cout << "\n=== List of Courses Passed (" << p->info.nama << " - " << p->info.nim << ") ===\n";
     if (isEmptyMK(p)) {
-        cout << "Mahasiswa belum mengambil mata kuliah apapun.\n";
+        cout << "Student does not have any courses.\n";
         p->info.idx = 0.0;
         return;
     }
@@ -247,7 +247,7 @@ void hitungDanTampilkanIP(AdrMHS p) {
 
             cout << jumlahLulus << ". [" << q->info.kodeMK << "] " << q->info.namaMK
                  << " | SKS: " << q->info.sks
-                 << " | Nilai: " << q->info.nilai
+                 << " | Score: " << q->info.nilai
                  << " | Bobot: ";
             printf("%.1f\n", bobot);
         }
@@ -255,17 +255,17 @@ void hitungDanTampilkanIP(AdrMHS p) {
     }
 
     if (jumlahLulus == 0 || totalSKS == 0) {
-        cout << "Belum ada mata kuliah dengan status LULUS.\n";
+        cout << "There are no passed courses passed yet.\n";
         p->info.idx = 0.0;
-        cout << "Indeks Prestasi (IP): 0.00\n";
+        cout << "GPA: 0.00\n";
         return;
     }
 
     p->info.idx = totalMutu / totalSKS;
 
     cout << "------------------------------------------------------------\n";
-    cout << "Total SKS Lulus       : " << totalSKS << " SKS\n";
-    printf("Indeks Prestasi (IP)  : %.2f\n", p->info.idx);
+    cout << "Total SKS Passed       : " << totalSKS << " SKS\n";
+    printf("GPA  : %.2f\n", p->info.idx);
 }
 
 
@@ -274,14 +274,14 @@ void hitungDanTampilkanIP(AdrMHS p) {
 
 void cariMatkulByKodeAtauNama(ListMahasiswa L, int mode, string keyword) {
     if (isEmptyMahasiswa(L)) {
-        cout << "Data mahasiswa masih kosong.\n";
+        cout << "Student Data still empty.\n";
         return;
     }
 
     bool ditemukan = false;
     AdrMHS p = L.first;
 
-    cout << "\n=== HASIL PENCARIAN MATA KULIAH ===\n";
+    cout << "\n=== COURSE SEARCH RESULT ===\n";
     while (p != nullptr) {
         AdrMATKUL q = p->firstMK;
         while (q != nullptr) {
@@ -294,11 +294,11 @@ void cariMatkulByKodeAtauNama(ListMahasiswa L, int mode, string keyword) {
 
             if (cocok) {
                 ditemukan = true;
-                cout << "- Mahasiswa  : " << p->info.nama << " (NIM: " << p->info.nim << ")\n"
-                     << "  Mata Kuliah: [" << q->info.kodeMK << "] " << q->info.namaMK
+                cout << "- Student  : " << p->info.nama << " (NIM: " << p->info.nim << ")\n"
+                     << "  Course: [" << q->info.kodeMK << "] " << q->info.namaMK
                      << " | SKS: " << q->info.sks
-                     << " | Nilai: " << q->info.nilai
-                     << " | Status: " << (q->info.lulus ? "lulus" : "tidak_lulus") << "\n";
+                     << " | Score: " << q->info.nilai
+                     << " | Status: " << (q->info.lulus ? "Passed" : "Not_Passed") << "\n";
             }
             q = q->next;
         }
@@ -306,27 +306,27 @@ void cariMatkulByKodeAtauNama(ListMahasiswa L, int mode, string keyword) {
     }
 
     if (!ditemukan) {
-        cout << "Mata kuliah dengan kata kunci \"" << keyword << "\" tidak ditemukan.\n";
+        cout << "Course with keyword \"" << keyword << "\" not found.\n";
     }
 }
 
 void tampilkanDetailMahasiswa(AdrMHS p) {
     if (p == nullptr) return;
     cout << "NIM             : " << p->info.nim << "\n";
-    cout << "Nama            : " << p->info.nama << "\n";
-    cout << "Semester Aktif  : " << p->info.semesterAktif << "\n";
-    printf("Indeks Prestasi : %.2f\n", p->info.idx);
-    cout << "Daftar Mata Kuliah:\n";
+    cout << "Name            : " << p->info.nama << "\n";
+    cout << "Active Semester  : " << p->info.semesterAktif << "\n";
+    printf("GPA : %.2f\n", p->info.idx);
+    cout << "Course List:\n";
     if (isEmptyMK(p)) {
-        cout << "  (belum_ada_mata_kuliah)\n";
+        cout << "  (No_Courses_Yet)\n";
     } else {
         AdrMATKUL q = p->firstMK;
         int no = 1;
         while (q != nullptr) {
             cout << "  " << no++ << ". [" << q->info.kodeMK << "] " << q->info.namaMK
                  << " | SKS: " << q->info.sks
-                 << " | Nilai: " << q->info.nilai
-                 << " | Status: " << (q->info.lulus ? "lulus" : "tidak_lulus") << "\n";
+                 << " | Score: " << q->info.nilai
+                 << " | Status: " << (q->info.lulus ? "Passed" : "Not_Passed") << "\n";
             q = q->next;
         }
     }
@@ -334,15 +334,15 @@ void tampilkanDetailMahasiswa(AdrMHS p) {
 
 void cariMahasiswaByNimAtauNama(ListMahasiswa L, int mode, string keyword) {
     if (isEmptyMahasiswa(L)) {
-        cout << "Data mahasiswa masih kosong.\n";
+        cout << "Student data still empty.\n";
         return;
     }
 
-    cout << "\n=== HASIL PENCARIAN PENGGUNA ===\n";
+    cout << "\n=== STUDENT SEARCH RESULT ===\n";
     if (mode == 1) {
         AdrMHS p = searchMahasiswa(L, keyword);
         if (p == nullptr) {
-            cout << "Mahasiswa dengan NIM \"" << keyword << "\" tidak ditemukan.\n";
+            cout << "Student with NIM \"" << keyword << "\" not found.\n";
         } else {
             tampilkanDetailMahasiswa(p);
         }
@@ -358,18 +358,18 @@ void cariMahasiswaByNimAtauNama(ListMahasiswa L, int mode, string keyword) {
             p = p->next;
         }
         if (!ditemukan) {
-            cout << "Mahasiswa dengan nama \"" << keyword << "\" tidak ditemukan.\n";
+            cout << "Student with keyword \"" << keyword << "\" not found.\n";
         }
     }
 }
 
 void tampilkanSemuaData(ListMahasiswa L) {
     if (isEmptyMahasiswa(L)) {
-        cout << "\nBelum ada pengguna yang terdaftar.\n";
+        cout << "\nNo students have been registered.\n";
         return;
     }
 
-    cout << "\n================ SEMUA DATA MAHASISWA & KRS ================\n";
+    cout << "\n================ ALL STUDENT DATA & KRS ================\n";
     AdrMHS p = L.first;
     while (p != nullptr) {
         tampilkanDetailMahasiswa(p);
@@ -439,7 +439,7 @@ void printBSTDescending(AdrBST root, int &nomor) {
     cout << nomor << ". " << root->mhs->info.nama
          << " (" << root->mhs->info.nim << ")"
          << " | Semester: " << root->mhs->info.semesterAktif
-         << " | IP: ";
+         << " | GPA: ";
     printf("%.2f\n", root->mhs->info.idx);
     nomor++;
 
@@ -461,7 +461,7 @@ void deleteBST(AdrBST root) {
 // Fitur 11: Menampilkan skor (IP) semua mahasiswa dari terbesar ke terkecil
 void ShowMHSScoreInOrder(ListMahasiswa L) {
     if (isEmptyMahasiswa(L)) {
-        cout << "\nBelum ada pengguna yang terdaftar.\n";
+        cout << "\nNo students have been registered.\n";
         return;
     }
 
@@ -473,7 +473,7 @@ void ShowMHSScoreInOrder(ListMahasiswa L) {
         p = p->next;
     }
 
-    cout << "\n=== PERINGKAT NILAI MAHASISWA (TERBESAR KE TERKECIL) ===\n";
+    cout << "\n=== Show GPA Ranking (Largest to Smallest) ===\n";
     int nomor = 1;
     printBSTDescending(root, nomor);
 
