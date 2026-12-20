@@ -238,7 +238,7 @@ int main() {
             string keyword;
             cout << "\n--- Search Course by Code/Name ---\n";
             cout << "1. By Code\n";
-            cout << "2. By Code\n";
+            cout << "2. By Name\n";
             cout << "Choose Search Method (1/2): ";
             cin >> mode;
 
