@@ -44,6 +44,7 @@ void setDetailMatkul(AdrMATKUL &q, int sks, int nilai) {
     }
 }
 
+//this one uses insert last (doubly linked list)
 void tambahMahasiswa(ListMahasiswa &L, AdrMHS P) {
     if (isEmptyMahasiswa(L)) {
         L.first = P;
@@ -55,22 +56,17 @@ void tambahMahasiswa(ListMahasiswa &L, AdrMHS P) {
     }
 }
 
+//this one uses insert first
 void tambahMataKuliah(AdrMHS &p, AdrMATKUL Q) {
     if(!isEmptyMK(p)){
         Q->next = p->firstMK;
     }
     p->firstMK = Q;
-    // if (isEmptyMK(p)) {
-    //     p->firstMK = Q;
-    // } else {
-    //     AdrMATKUL temp = p->firstMK;
-    //     while (temp->next != nullptr) {
-    //         temp = temp->next;
-    //     }
-    //     temp->next = Q;
-    // }
 }
 
+
+
+//searching
 AdrMHS searchMahasiswa(ListMahasiswa L, string nim) {
     AdrMHS p = L.first;
     AdrMHS answer = nullptr;
@@ -95,6 +91,9 @@ AdrMATKUL searchMK(AdrMHS p, string kodeMK) {
     return rafiifalfatihnusantara;
 }
 
+
+
+//update
 void updateNamaMahasiswa(AdrMHS p, string namaBaru) {
     if (p != nullptr) {
         p->info.nama = namaBaru;
@@ -107,6 +106,9 @@ void updateNamaMatkul(AdrMATKUL q, string namaMKBaru) {
     }
 }
 
+
+
+//delete
 void deleteAllMatkul(AdrMHS &p) {
     AdrMATKUL q = p->firstMK;
     while (q != nullptr) {
@@ -123,7 +125,7 @@ void deleteMahasiswa(ListMahasiswa &L, string nim, bool &berhasil) {
         return;
     }
 
-    deleteAllMatkul(p);
+        (p);
 
     if (p == L.first && p == L.last) {
         L.first = nullptr;
@@ -173,6 +175,10 @@ void deleteMataKuliah(AdrMHS &p, string kodeMK, bool &berhasil) {
     berhasil = true;
 }
 
+
+
+
+//misc but mostly for showing
 double konversiNilaiKeBobot(int nilai) {
     if (nilai > 85) return 4.0;
     if (nilai > 75) return 3.5;
@@ -183,6 +189,40 @@ double konversiNilaiKeBobot(int nilai) {
     return 0.0;
 }
 
+// void justCount(AdrMHS p){
+//     if(p == nullptr) return;
+//     if (isEmptyMK(p)) {
+//         p->info.idx = 0.0;
+//         return;
+//     }
+
+//     AdrMATKUL q = p->firstMK;
+//     int totalSKS = 0;
+//     double totalMutu = 0.0;
+//     int jumlahLulus = 0;
+    
+//     while(q != nullptr){
+//         if(q->info.lulus) {
+//             jumlahLulus++;
+//             double bobot = konversiNilaiKeBobot(q->info.nilai);
+//             totalSKS += q->info.sks;
+//             totalMutu += bobot * q->info.sks;
+//         }
+//         q = q->next;
+//     }
+//     p->info.idx = totalMutu / totalSKS;
+// }
+
+// void ShowGPA(AdrMHS p){
+//     if(isEmptyMK(p)){
+//         cout << "Mahasiswa belum mengambil mata kuliah apapun.\n";
+//         return;
+//     }
+//     AdrMATKUL q = p->firstMK;
+//     while(q != nullptr){
+        
+//     }
+// }
 void hitungDanTampilkanIP(AdrMHS p) {
     if (p == nullptr) return;
 
@@ -337,3 +377,127 @@ void tampilkanSemuaData(ListMahasiswa L) {
         p = p->next;
     }
 }
+
+// Menghitung dan memperbarui info.idx dari mata kuliah lulus (tanpa output)
+void updateIPMahasiswa(AdrMHS p) {
+    if (p == nullptr) {
+        return;
+    }
+
+    AdrMATKUL q = p->firstMK;
+    int totalSKS = 0;
+    double totalMutu = 0.0;
+
+    while (q != nullptr) {
+        if (q->info.lulus) {
+            double bobot = konversiNilaiKeBobot(q->info.nilai);
+            totalSKS += q->info.sks;
+            totalMutu += bobot * q->info.sks;
+        }
+        q = q->next;
+    }
+
+    if (totalSKS == 0) {
+        p->info.idx = 0.0;
+    } else {
+        p->info.idx = totalMutu / totalSKS;
+    }
+}
+
+AdrBST alokasiNodeBST(AdrMHS mhs) {
+    AdrBST node = new NodeBST;
+    node->mhs = mhs;
+    node->left = nullptr;
+    node->right = nullptr;
+    return node;
+}
+
+// Insert rekursif ke BST berdasarkan idx (IP)
+// Skor sama atau lebih kecil masuk ke kiri agar tidak ada mahasiswa yang hilang
+AdrBST insertBST(AdrBST root, AdrMHS mhs) {
+    if (root == nullptr) {
+        return alokasiNodeBST(mhs);
+    }
+
+    if (mhs->info.idx > root->mhs->info.idx) {
+        root->right = insertBST(root->right, mhs);
+    } else {
+        root->left = insertBST(root->left, mhs);
+    }
+
+    return root;
+}
+
+// Reverse In-Order Traversal rekursif (Right -> Root -> Left) = terbesar ke terkecil
+void printBSTDescending(AdrBST root, int &nomor) {
+    if (root == nullptr) {
+        return;
+    }
+
+    printBSTDescending(root->right, nomor);
+
+    cout << nomor << ". " << root->mhs->info.nama
+         << " (" << root->mhs->info.nim << ")"
+         << " | Semester: " << root->mhs->info.semesterAktif
+         << " | IP: ";
+    printf("%.2f\n", root->mhs->info.idx);
+    nomor++;
+
+    printBSTDescending(root->left, nomor);
+}
+
+// Post-Order Traversal rekursif untuk membebaskan node BST sementara
+// (tidak menghapus node elemenMHS di ListMahasiswa)
+void deleteBST(AdrBST root) {
+    if (root == nullptr) {
+        return;
+    }
+
+    deleteBST(root->left);
+    deleteBST(root->right);
+    delete root;
+}
+
+// Fitur 11: Menampilkan skor (IP) semua mahasiswa dari terbesar ke terkecil
+void ShowMHSScoreInOrder(ListMahasiswa L) {
+    if (isEmptyMahasiswa(L)) {
+        cout << "\nBelum ada pengguna yang terdaftar.\n";
+        return;
+    }
+
+    AdrBST root = nullptr;
+    AdrMHS p = L.first;
+    while (p != nullptr) {
+        updateIPMahasiswa(p);
+        root = insertBST(root, p);
+        p = p->next;
+    }
+
+    cout << "\n=== PERINGKAT NILAI MAHASISWA (TERBESAR KE TERKECIL) ===\n";
+    int nomor = 1;
+    printBSTDescending(root, nomor);
+
+    deleteBST(root);
+}
+
+// void tampilkanMatkuldariMHS(ListMahasiswa L, string nim){
+//     if(!isEmptyMahasiswa(L)){
+//         AdrMHS p = L.first;
+//         while(p->info.nim != nim){
+//             p = p->next;
+//         }
+//         int i = 1;
+//         if(p != nullptr){
+//             AdrMATKUL q = p->firstMK;
+//             cout << "Berikut Mata kuliah yang Diambil oleh " << p->info.nama; << " : " << endl;
+//             while(q != nullptr){
+//                 cout << i << ". " << q->info.MataKuliah;
+//                 i++;
+//             }
+//         }else{
+//             cout << "Nim tidak ditemukan!! pastikan nim sudah terdaftar ^^" << endl;
+//         }
+//     }else{
+//         cout << "List kosong!! ^_^" << endl;
+//     }
+// }
