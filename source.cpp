@@ -397,12 +397,11 @@ void tampilkanSemuaData(ListMahasiswa L) {
     AdrMHS p = L.first;
     while (p != nullptr) {
         tampilkanDetailMahasiswa(p);
-        cout << "============================================================\n";
+        cout << "============================================================\n\n";
         p = p->next;
     }
 }
 
-// Menghitung dan memperbarui info.idx dari mata kuliah lulus (tanpa output)
 void updateIPMahasiswa(AdrMHS p) {
     /*{ I.S. Terdefinisi pointer mahasiswa p bisa jadi nullptr.
         F.S. Jika p tidak nullptr, hitung ulang total SKS dan bobot mutu 
@@ -430,7 +429,7 @@ void updateIPMahasiswa(AdrMHS p) {
         p->info.idx = totalMutu / totalSKS;
     }
 }
-
+//this is the BST part
 AdrBST alokasiNodeBST(AdrMHS mhs) {
     /*{ I.S. Terdefinisi pointer mahasiswa mhs.
         F.S. Mengembalikan node BST baru berisi mhs dengan left dan right bernilai nullptr.}*/
@@ -441,8 +440,6 @@ AdrBST alokasiNodeBST(AdrMHS mhs) {
     return node;
 }
 
-// Insert rekursif ke BST berdasarkan idx (IP)
-// Skor sama atau lebih kecil masuk ke kiri agar tidak ada mahasiswa yang hilang
 AdrBST insertBST(AdrBST root, AdrMHS mhs) {
     /*{ I.S. Terdefinisi root BST bisa jadi nullptr dan pointer mahasiswa mhs.
         F.S. Mengembalikan root BST setelah mhs disisipkan rekursif, jika idx > root ke kanan, selain itu ke kiri.}*/
@@ -459,7 +456,6 @@ AdrBST insertBST(AdrBST root, AdrMHS mhs) {
     return root;
 }
 
-// Reverse In-Order Traversal rekursif (Right -> Root -> Left) = terbesar ke terkecil
 void printBSTDescending(AdrBST root, int &nomor) {
     /*{ I.S. Terdefinisi root BST dan counter nomor.
         F.S. Mencetak data mahasiswa secara reverse in-order  dengan IP 2 desimal dan nomor bertambah.}*/
@@ -479,8 +475,6 @@ void printBSTDescending(AdrBST root, int &nomor) {
     printBSTDescending(root->left, nomor);
 }
 
-// Post-Order Traversal rekursif untuk membebaskan node BST sementara
-// (tidak menghapus node elemenMHS di ListMahasiswa)
 void deleteBST(AdrBST root) {
     /*{ I.S. Terdefinisi root BST.
         F.S. Menghapus seluruh node BST secara rekursif post-order tanpa menghapus node di ListMahasiswa.}*/
@@ -493,7 +487,6 @@ void deleteBST(AdrBST root) {
     delete root;
 }
 
-// Fitur 11: Menampilkan skor (IP) semua mahasiswa dari terbesar ke terkecil
 void ShowMHSScoreInOrder(ListMahasiswa L) {
     /*{ I.S. Terdefinisi list mahasiswa L yang mungkin kosong.
         F.S. Jika tidak, perbarui IP tiap mahasiswa, bangun BST sementara, tampilkan ranking IP menurun, lalu hapus BST.}*/
