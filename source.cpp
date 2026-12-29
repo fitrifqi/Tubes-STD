@@ -61,6 +61,8 @@ void setDetailMatkul(AdrMATKUL &q, int sks, int nilai) {
 
 //this one uses insert last (doubly linked list)
 void tambahMahasiswa(ListMahasiswa &L, AdrMHS P) {
+    /*{ I.S. Terdefinisi sebuah struktur data list mahasiswa L serta alamat mahasiswa P.
+        F.S. Menambahkan mahasiswa pada List L di urutan terakhir.}*/
     if (isEmptyMahasiswa(L)) {
         L.first = P;
         L.last = P;
@@ -73,6 +75,8 @@ void tambahMahasiswa(ListMahasiswa &L, AdrMHS P) {
 
 //this one uses insert first
 void tambahMataKuliah(AdrMHS &p, AdrMATKUL Q) {
+    /*{ I.S. Terdefinisi alamat mahasiswa p serta alamat mata kuliah Q.
+        F.S. Menambahkan mata kuliah baru pada urutan pertama mahasiswa p.}*/
     if(!isEmptyMK(p)){
         Q->next = p->firstMK;
     }
@@ -83,6 +87,9 @@ void tambahMataKuliah(AdrMHS &p, AdrMATKUL Q) {
 
 //searching
 AdrMHS searchMahasiswa(ListMahasiswa L, string nim) {
+    /*{ I.S. Terdefinisi sebuah list mahasiswa L dan nim dengan tipe data string.
+        F.S. Mengembalikan alamat mahasiswa answer yang berisi nullptr jika string nim tidak ditemukan pada list mahasiswa L,
+        dan mengembalikan alamat mahasiswa tersebut jika ditemukan.}*/
     AdrMHS p = L.first;
     AdrMHS answer = nullptr;
     while (p != nullptr && answer == nullptr) {
@@ -95,6 +102,9 @@ AdrMHS searchMahasiswa(ListMahasiswa L, string nim) {
 }
 
 AdrMATKUL searchMK(AdrMHS p, string kodeMK) {
+    /*{ I.S. Terdefinisi alamat mahasiswa p serta kodeMK dengan tipe data string.
+        F.S. Mengembalikan alamat mata kuliah yang berisi nullptr jika string kodeMK tidak ditemukan pada mata kuliah p,
+        dan mengembalikan alamat mata kuliah tersebut jika ditemukan.}*/
     AdrMATKUL q = p->firstMK;
     AdrMATKUL rafiifalfatihnusantara = nullptr;
     while (q != nullptr && rafiifalfatihnusantara == nullptr) {
@@ -422,8 +432,8 @@ void updateIPMahasiswa(AdrMHS p) {
 }
 
 AdrBST alokasiNodeBST(AdrMHS mhs) {
-    /*{ I.S. 
-        F.S. }*/
+    /*{ I.S. Terdefinisi pointer mahasiswa mhs.
+        F.S. Mengembalikan node BST baru berisi mhs dengan left dan right bernilai nullptr.}*/
     AdrBST node = new NodeBST;
     node->mhs = mhs;
     node->left = nullptr;
@@ -434,8 +444,8 @@ AdrBST alokasiNodeBST(AdrMHS mhs) {
 // Insert rekursif ke BST berdasarkan idx (IP)
 // Skor sama atau lebih kecil masuk ke kiri agar tidak ada mahasiswa yang hilang
 AdrBST insertBST(AdrBST root, AdrMHS mhs) {
-    /*{ I.S. 
-        F.S. }*/
+    /*{ I.S. Terdefinisi root BST bisa jadi nullptr dan pointer mahasiswa mhs.
+        F.S. Mengembalikan root BST setelah mhs disisipkan rekursif, jika idx > root ke kanan, selain itu ke kiri.}*/
     if (root == nullptr) {
         return alokasiNodeBST(mhs);
     }
@@ -451,8 +461,8 @@ AdrBST insertBST(AdrBST root, AdrMHS mhs) {
 
 // Reverse In-Order Traversal rekursif (Right -> Root -> Left) = terbesar ke terkecil
 void printBSTDescending(AdrBST root, int &nomor) {
-    /*{ I.S. 
-        F.S. }*/
+    /*{ I.S. Terdefinisi root BST dan counter nomor.
+        F.S. Mencetak data mahasiswa secara reverse in-order  dengan IP 2 desimal dan nomor bertambah.}*/
     if (root == nullptr) {
         return;
     }
@@ -472,8 +482,8 @@ void printBSTDescending(AdrBST root, int &nomor) {
 // Post-Order Traversal rekursif untuk membebaskan node BST sementara
 // (tidak menghapus node elemenMHS di ListMahasiswa)
 void deleteBST(AdrBST root) {
-    /*{ I.S. 
-        F.S. }*/
+    /*{ I.S. Terdefinisi root BST.
+        F.S. Menghapus seluruh node BST secara rekursif post-order tanpa menghapus node di ListMahasiswa.}*/
     if (root == nullptr) {
         return;
     }
@@ -485,8 +495,8 @@ void deleteBST(AdrBST root) {
 
 // Fitur 11: Menampilkan skor (IP) semua mahasiswa dari terbesar ke terkecil
 void ShowMHSScoreInOrder(ListMahasiswa L) {
-    /*{ I.S. 
-        F.S. }*/
+    /*{ I.S. Terdefinisi list mahasiswa L yang mungkin kosong.
+        F.S. Jika tidak, perbarui IP tiap mahasiswa, bangun BST sementara, tampilkan ranking IP menurun, lalu hapus BST.}*/
     if (isEmptyMahasiswa(L)) {
         cout << "\nNo students have been registered.\n";
         return;
